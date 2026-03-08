@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    /*hadi bax scrool ykon smoth*/
+}
+
+header {
+    background-color: rgba(26, 25, 25, 0.836);
+    width: 100%;
+    /*hadi bach head tchd 100% mn page */
+    position: fixed;
+    /*hadi bax tb9a lhead fixe pendant le scrolling*/
+    z-index: 999;
+    /*hadi bax dima lhead tb9a f premier plan*/
+    display: flex;
+    justify-content: space-between;
+    /*hadi kadir espace bin logo f header w les links   */
+    align-items: center;
+    padding: 9px 100px;
+    animation: show-content 1.5s linear forwards;
+    animation-delay: 1.2s;
+}
+@keyframes show-content{
+    100%{
+        visibility: visible;
+        opacity: 1;
+
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+.logo {
+    text-decoration: none;
+    /*hada kayhyd ligne li tht links*/
+    color: gold;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.8em;
+    /*1,8 x 16px*/
+}
+
+.navigation a {
+    color: rgb(240, 239, 236);
+    text-decoration: none;
+    font-size: 1.5em;
+    font-weight: 400;
+    padding-left: 15px;
+
+}
+
+.navigation a:hover {
+    color: gold;
+}
+section {   
+    padding: 100px 200px;
+    justify-content: space-between;
+}
+
+.main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: rgb(31, 29, 29);
+    animation: show-content 1.5s linear forwards;
+    animation-delay: 1.2s;
+}
+
+.main h2 {
+    color: white;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.main h2 span {
+    display: inline-block;
+    margin-top: 5px;
+    color: gold;
+    font-size: 1.6em;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: .7px  gold ;
+    animation: display-text 16s linear infinite;
+    animation-delay: calc(-4s *var(--i));
+    position: relative;
+    
+}
+@keyframes display-text{
+    0%,20%{
+        opacity: 1;
+
+    }
+    25%,1000%{
+        opacity: 0;
+
+    }
+}
+@keyframes fill-text{
+    10%,100%{
+        width: 0;
+    }
+    70%,90%{
+        width: 100%;
+    }
+}
+.main h2 span::before{
+    content: attr(data-text);
+    position: absolute;
+    width: 0;
+    border-right:2px solid gold ;
+    color: gold;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: fill-text 4s linear infinite;
+    
+}
+
+.main h3 a{
+    color: white;
+    font-size: 1.7em;
+    font-weight: 600;
+    margin-top: 7px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    /*espace mabin horof*/
+    text-decoration: none;
+}
+.main h3 a:hover{
+    color: yellow;
+}
+
+.mainbutton {
+    color: white;
+    margin-top: 10px;
+    background-color: rgb(231, 202, 12);
+    text-decoration: none;
+    letter-spacing: 1px;
+    font-size: 1.4em;
+    font-weight: 500;
+    display: inline-block;
+    padding: 0.6em;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    /*rectongle curve*/
+    transition: 0.7s ease;
+    /*tban transition smoth*/
+}
+
+.mainbutton:hover {
+    background-color: rgba(251, 255, 28, 0.877);
+    transform: scale(1.1);
+    /*bach ykbr chwya*/
+}
+
+.social a {
+    color: gold;
+    font-size: 1.8em;
+    padding-right: 30px;
+
+}
+
+.social .linkdin :hover {
+    transform: scale( 1.3);
+}
+
+.social .insta :hover {
+    transform: scale(1.3);
+}
+.home-img .img-box{
+    position: relative;
+    width: 32vw;
+    height: 32vw;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.home-img .img-box::before,
+.home-img .img-box::after{
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: conic-gradient(transparent, transparent, transparent, gold);
+    transform: rotate(0deg);
+    animation: rotate-border 10s linear infinite;
+    mix-blend-mode: difference;
+    z-index: 2;
+}
+.home-img .img-box::after{
+    animation-delay: -5s;
+}
+@keyframes rotate-border{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+.home-img .img-box .img-item{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    z-index: 3;
+    border: 1px solid rgb(31, 29, 29) ;
+    background-color:   white;
+    overflow: hidden;
+}
+.home-img .img-box .img-item img{
+    position: absolute;
+    top: 30px;
+    display: block;
+    width: 85%;
+    mix-blend-mode: normal;
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+.bars-animation{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: -1;
+}
+.bars-animation .bar{
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 25, 25, 0.836);
+    transform: translateY(-100%);
+    animation: show-bars .5s ease-in-out forwards;
+    animation-delay: calc(.1s * var(--i));
+}
+@keyframes show-bars {
+    100%{
+        transform: translateY(0%);
+    }
+}
+section {
+    background-color:white;
+}
+
+
+.title {
+    display: flex;
+    justify-content: center;
+    color: gold;
+    font-size: 2.2em;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    /*hadi bach nfr9 bin les cards row katkhlihom hda b3dyathom*/
+    flex-wrap: wrap;
+    /*hadi bax maysgharox les cards lakano ktar*/
+}
+
+.card {
+    background-color: rgba(60, 57, 57, 0.588);
+    width: 20em;
+    box-shadow: 0 5px 25px rgba(10 10 10 / 80%);
+    border-radius: 10px;
+    padding: 25px;
+    margin: 15px;
+    transition: 0.7s ease;
+}
+.aboutme{
+    color: white;
+    justify-content: center;
+    justify-content: space-between 1px;
+    margin: 30px auto;  
+    width: 700px;
+    line-height: 1.6;;
+}
+.card-abme{
+    background-color: rgba(60, 57, 57, 0.588);
+    width: 50em;
+    box-shadow: 0 5px 25px rgba(10 10 10 / 80%);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px;
+    transition: 0.7s ease;
+    justify-content: center;
+    
+
+
+}
+.card:hover {
+    transform: scale(1.1);
+}
+
+.icon {
+    color: gold;
+    font-size: 1.8em;
+    text-align: center;
+}
+
+.info {
+    text-align: center;
+}
+
+.info h3 {
+    color: gold;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin: 10px;
+}
+.info p{
+    color: white;
+}
